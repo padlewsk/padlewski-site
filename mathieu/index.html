@@ -182,7 +182,7 @@ a:hover {
 
 /* Recent items (dated or started in the last 3 months): a small tag, added by the script below */
 .new {
-    margin-left: 7px;
+    margin-right: 3px;
     padding: 0 5px 1px;
     border: 1px solid rgba(226, 180, 104, 0.4);
     border-radius: 3px;
@@ -676,7 +676,7 @@ document.querySelectorAll('.pub, .entry').forEach(item => {
     tag.className = 'new';
     tag.textContent = 'New';
     item.classList.add('recent');
-    date.before(tag); // at the end of the title line
+    item.prepend(tag); // in front of the title
 });
 </script>
 
