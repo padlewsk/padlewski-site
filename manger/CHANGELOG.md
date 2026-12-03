@@ -5,6 +5,12 @@ recipe; PATCH: fixes and small edits (wording, quantities, a quote). The version
 (`VERSION`), shown at the bottom of every page, and names the offline cache, so bumping it also makes
 every visitor fetch the new files.
 
+## 3.9.0, 03.12.2026
+- Guacamole de Sébastien (with his remark) replaces Guacamole de Sylvie.
+
+## 3.8.0, 27.11.2026
+- Mode expert: the altitude (Stephan's idea again). It sets the air pressure, so the boiling point (about 94 °C at 1800 m) and the pressure cooker's temperature; remembered on the device.
+
 ## 3.7.0, 27.11.2026
 - Mode expert (Stephan's idea): under the pot-au-feu, the couscous, the ribs, the salade and the moussakhachi, cooking times against the water's temperature (Arrhenius law), up to the pressure cooker, with editable activation energies.
 

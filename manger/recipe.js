@@ -351,12 +351,18 @@
   // [{"name": "Viande", "min": 105, "ea": 78}, …]}</script>: the temperature the recipe cooks at ("ref",
   // °C), and for each ingredient its total cooking time there (minutes) and its activation energy (kJ/mol).
   // The rate goes as exp(−Ea/RT), so the time at T is t₀·exp(Ea/R·(1/T − 1/T₀)). The ingredients go in one
-  // after the other so that they are done together. Shown under the recipe, on or off for every recipe
-  // (remembered on this device); not printed.
+  // after the other so that they are done together. Water boils below 100 °C up in the mountains: the
+  // altitude gives the air pressure (standard atmosphere) and the pressure the boiling point
+  // (Clausius–Clapeyron); a pressure cooker adds about 1 bar. Shown under the recipe, on or off for every
+  // recipe, with the altitude, remembered on this device; not printed.
   var thermo = null;
   try { thermo = JSON.parse(document.querySelector("script.rx-thermo").textContent); } catch (e) {}
   if (thermo && thermo.items && thermo.items.length) {
-    var EXPERT = "manger-expert", R = 8.314, K = 273.15, T0 = thermo.ref;
+    var EXPERT = "manger-expert", ALT = "manger-altitude", R = 8.314, K = 273.15, T0 = thermo.ref;
+    var pressure = function (h) { return 101325 * Math.pow(1 - 2.25577e-5 * h, 5.25588); }; // Pa, at h metres
+    var boiling = function (P) { return 1 / (1 / 373.15 - R * Math.log(P / 101325) / 40660) - K; }; // °C; L = 40,66 kJ/mol
+    var round1 = function (x) { return Math.round(x * 10) / 10; };
+    var celsius = function (x) { return String(round1(x)).replace(".", ",") + "\u00a0°C"; };
     var items = thermo.items.map(function (it) { return { name: it.name, min: it.min, ea: it.ea }; });
     var minutes = function (m) {
       if (m < 1) return "< 1 min";
@@ -381,10 +387,12 @@
       '<h2>Temps de cuisson selon la température</h2>' +
       '<p class="rx-x-lead">Loi d’Arrhenius&nbsp;: la vitesse de cuisson suit exp(−E<sub>a</sub>/RT), où E<sub>a</sub> est ' +
       'l’énergie d’activation de chaque ingrédient. Pour les protéines, 10&nbsp;°C de plus divisent le temps par 2 environ.</p>' +
+      '<div class="rx-x-alt"><label for="rx-x-h">Altitude</label><input id="rx-x-h" class="rx-x-ea" type="number" ' +
+      'inputmode="numeric" min="0" max="5000" step="10"> m <span class="rx-x-air"></span></div>' +
       '<div class="rx-x-temp"><label for="rx-x-t">Température de l’eau</label>' +
-      '<input id="rx-x-t" type="range" min="80" max="125" step="1"><output for="rx-x-t" class="rx-x-deg"></output></div>' +
+      '<input id="rx-x-t" type="range" min="80" max="125" step="0.1"><output for="rx-x-t" class="rx-x-deg"></output></div>' +
       '<div class="rx-x-presets"></div>' +
-      '<p class="rx-x-warn" hidden>Au-dessus de 100&nbsp;°C, il faut une cocotte-minute.</p>' +
+      '<p class="rx-x-warn" hidden></p>' +
       '<div class="rx-x-scroll"><table><thead><tr><th>Ingrédient</th><th class="num">E<sub>a</sub> (kJ/mol)</th>' +
       '<th class="num">à ' + T0 + '&nbsp;°C</th><th class="num rx-x-now"></th>' + (several ? '<th class="num">Mettre</th>' : "") +
       '</tr></thead><tbody></tbody>' + (several ? '<tfoot><tr><td>Total</td><td></td><td class="num"></td>' +
@@ -393,6 +401,8 @@
       'avec R = 8,314&nbsp;J/(mol·K) et T en kelvins. E<sub>a</sub> ≈ 78&nbsp;kJ/mol pour la viande et les œufs ' +
       '(«&nbsp;+10&nbsp;°C, temps ÷&nbsp;2&nbsp;», la règle de Stephan)&nbsp;; ≈ 100&nbsp;kJ/mol pour le ramollissement ' +
       'des légumes (80 à 115&nbsp;kJ/mol mesurés sur les pommes de terre, les carottes, les navets). Modifiables.</p>' +
+      '<p>En altitude, la pression baisse et l’eau bout plus tôt&nbsp;: vers 94&nbsp;°C à 1&nbsp;800&nbsp;m. ' +
+      'Un œuf à la coque de 4&nbsp;min en plaine y demande environ 5&nbsp;min (relevé de Stephan).</p>' +
       '<p>Seule la chimie est comptée&nbsp;: dans un gros morceau, la chaleur met du temps à atteindre le cœur, et ce ' +
       'temps-là raccourcit beaucoup moins. Les vrais temps, à la cocotte-minute surtout, sont plus longs&nbsp;: ' +
       'prenez ceux-ci comme un minimum et vérifiez la cuisson.</p></div>';
@@ -400,18 +410,41 @@
     var range = panel.querySelector("#rx-x-t"), deg = panel.querySelector(".rx-x-deg");
     var warn = panel.querySelector(".rx-x-warn"), now = panel.querySelector(".rx-x-now");
     var rows = panel.querySelector("tbody"), foot = panel.querySelector("tfoot");
-    var presets = [[T0, "Recette"], [100, "Ébullition"], [120, "Cocotte-minute"]].filter(function (p, i, all) {
-      return all.findIndex(function (q) { return q[0] === p[0]; }) === i;
+    var altIn = panel.querySelector("#rx-x-h"), air = panel.querySelector(".rx-x-air");
+    var box = panel.querySelector(".rx-x-presets"), presets = [], pbtns = [], boil = 100, cooker = 120;
+    var h = 0;
+    try { h = Math.max(0, parseFloat(localStorage.getItem(ALT)) || 0); } catch (e) {}
+    altIn.value = h;
+    function place(remember) { // the altitude sets the boiling point and the pressure cooker's temperature
+      var P = pressure(h);
+      boil = round1(boiling(P));
+      cooker = round1(boiling(P + 100000));
+      air.textContent = "· " + String(Math.round(P / 1000) / 100).replace(".", ",") + " bar, l’eau bout à " + celsius(boil);
+      presets = [[T0, "Recette"], [boil, "Ébullition"], [cooker, "Cocotte-minute"]].filter(function (p, i, all) {
+        return all.findIndex(function (q) { return q[0] === p[0]; }) === i;
+      });
+      box.textContent = "";
+      pbtns = presets.map(function (p) {
+        var b = document.createElement("button");
+        b.type = "button";
+        b.className = "chip";
+        b.innerHTML = p[1] + ' <span class="n">' + celsius(p[0]) + "</span>";
+        b.addEventListener("click", function () { range.value = p[0]; update(); });
+        box.appendChild(b);
+        return b;
+      });
+      if (remember) { try { localStorage.setItem(ALT, String(h)); } catch (e) {} }
+    }
+    altIn.addEventListener("input", function () {
+      var v = parseFloat(altIn.value);
+      if (!(v >= 0 && v <= 9000)) return;
+      var now0 = round1(+range.value), wasCooker = now0 === cooker, wasBoil = now0 === boil;
+      h = v;
+      place(true);
+      if (wasCooker) range.value = cooker; else if (wasBoil) range.value = boil; // follow the preset
+      update();
     });
-    var pbtns = presets.map(function (p) {
-      var b = document.createElement("button");
-      b.type = "button";
-      b.className = "chip";
-      b.innerHTML = p[1] + ' <span class="n">' + p[0] + "&nbsp;°C</span>";
-      b.addEventListener("click", function () { range.value = p[0]; update(); });
-      panel.querySelector(".rx-x-presets").appendChild(b);
-      return b;
-    });
+    place(false);
     var cells = items.map(function (it) {
       var tr = document.createElement("tr");
       tr.innerHTML = "<td></td><td class=\"num\"><input class=\"rx-x-ea\" type=\"number\" inputmode=\"numeric\" " +
@@ -426,11 +459,13 @@
       return tr;
     });
     function update() {
-      var T = +range.value;
-      deg.textContent = T + " °C";
-      now.textContent = "à " + T + " °C";
-      warn.hidden = T <= 100;
-      pbtns.forEach(function (b, i) { b.setAttribute("aria-pressed", String(presets[i][0] === T)); });
+      var T = round1(+range.value);
+      deg.textContent = celsius(T);
+      now.textContent = "à " + celsius(T);
+      warn.hidden = T <= boil;
+      warn.textContent = "Au-dessus de " + celsius(boil) + (h > 0 ? " (l’ébullition à " + h + " m)" : "") +
+        ", il faut une cocotte-minute.";
+      pbtns.forEach(function (b, i) { b.setAttribute("aria-pressed", String(round1(presets[i][0]) === T)); });
       var times = items.map(function (it) { return timeAt(it, T); });
       var total = Math.max.apply(null, times);
       items.forEach(function (it, i) {
@@ -445,7 +480,7 @@
         foot.querySelectorAll("td")[3].textContent = minutes(total);
       }
     }
-    range.value = 120;
+    range.value = cooker;
     range.addEventListener("input", update);
     update();
 

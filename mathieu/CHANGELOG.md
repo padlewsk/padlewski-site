@@ -5,6 +5,9 @@ PATCH: content updates and fixes. The version is written at the bottom of `index
 it is not printed, so the CV PDF does not show it. Earlier versions were numbered afterwards, from the
 git history.
 
+## 2.5.0, 03.12.2026
+- Recent publications, talks and positions (dated or started in the last 3 months) get a small "New" tag, from their date; not printed.
+
 ## 2.4.0, 23.11.2026
 - Version number at the bottom of the page.
 

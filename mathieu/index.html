@@ -180,6 +180,27 @@ a:hover {
     text-decoration: underline;
 }
 
+/* Recent items (dated or started in the last 3 months): a small tag, added by the script below */
+.new {
+    margin-left: 7px;
+    padding: 0 5px 1px;
+    border: 1px solid rgba(226, 180, 104, 0.4);
+    border-radius: 3px;
+    color: #e2b468;
+    font-size: 10px;
+    font-style: normal;
+    font-weight: normal;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    vertical-align: 1px;
+    white-space: nowrap;
+}
+
+.recent,
+.recent .details {
+    color: #d4d4d4;
+}
+
 /* Mobile */
 .version {
     max-width: 780px;
@@ -257,8 +278,14 @@ a:hover {
 
 /* Print / PDF */
 @media print {
-    .version {
+    .version,
+    .new {
         display: none;
+    }
+
+    .recent,
+    .recent .details {
+        color: inherit;
     }
 
     @page {
@@ -287,6 +314,7 @@ a:hover {
     .header-left,
     .header-right,
     .details,
+    .recent .details,
     .date,
     .pub,
     .interests {
@@ -615,7 +643,7 @@ arXiv:2408.16801
 </div>
 
 <!-- Version of this page: MAJOR (new structure or address), MINOR (new section or feature), PATCH (content and fixes). Record each change in CHANGELOG.md. -->
-<p class="version">v2.4.0</p>
+<p class="version">v2.5.0</p>
 
 <dialog class="lightbox">
     <img src="photo.jpg" alt="Portrait of Mathieu Padlewski">
@@ -633,6 +661,23 @@ addEventListener('beforeprint', () => {
     collapsed.forEach(d => d.open = true);
 });
 addEventListener('afterprint', () => collapsed.forEach(d => d.open = false));
+
+// Tag what is dated within the last 3 months ("Nov. 2026"), or started then ("Oct. 2026 – present"): new
+// publications, talks, positions. The tags go away by themselves as the months pass. Not printed.
+const MONTHS = ['jan', 'feb', 'mar', 'apr', 'may', 'jun', 'jul', 'aug', 'sep', 'oct', 'nov', 'dec'];
+const today = new Date(), thisMonth = today.getFullYear() * 12 + today.getMonth();
+document.querySelectorAll('.pub, .entry').forEach(item => {
+    const date = item.querySelector('.date');
+    const m = date && date.textContent.trim().match(/^([A-Za-z]{3})[a-z]*\.? (\d{4})\b/);
+    if (!m || MONTHS.indexOf(m[1].toLowerCase()) < 0) return;
+    const ago = thisMonth - (+m[2] * 12 + MONTHS.indexOf(m[1].toLowerCase()));
+    if (ago < 0 || ago >= 3) return; // new for 3 months: its own month and the next two
+    const tag = document.createElement('span');
+    tag.className = 'new';
+    tag.textContent = 'New';
+    item.classList.add('recent');
+    date.before(tag); // at the end of the title line
+});
 </script>
 
 <script data-goatcounter="https://padlewski.goatcounter.com/count"
