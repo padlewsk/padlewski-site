@@ -5,6 +5,9 @@ PATCH: content updates and fixes. The version is written at the bottom of `index
 it is not printed, so the CV PDF does not show it. Earlier versions were numbered afterwards, from the
 git history.
 
+## 2.6.0, 10.12.2026
+- Academic lineage, at the end of the page, collapsed at first.
+
 ## 2.5.2, 10.12.2026
 - The two posters (GdR Complexe 2026, IRP summer school 2023) open as PDFs.
 
