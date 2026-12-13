@@ -5,6 +5,9 @@ recipe; PATCH: fixes and small edits (wording, quantities, a quote). The version
 (`VERSION`), shown at the bottom of every page, and names the offline cache, so bumping it also makes
 every visitor fetch the new files.
 
+## 3.10.0, 13.12.2026
+- Filets mignons de porc aux pruneaux de Sylvie, with the Mode expert.
+
 ## 3.9.0, 03.12.2026
 - Guacamole de Sébastien (with his remark) replaces Guacamole de Sylvie.
 
