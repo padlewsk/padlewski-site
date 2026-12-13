@@ -5,6 +5,9 @@ recipe; PATCH: fixes and small edits (wording, quantities, a quote). The version
 (`VERSION`), shown at the bottom of every page, and names the offline cache, so bumping it also makes
 every visitor fetch the new files.
 
+## 3.10.1, 13.12.2026
+- Filets mignons de porc aux pruneaux: Sylvie's quantities, for 5 to 6 people (5 échalotes, 8 pruneaux, 2 verres de riz).
+
 ## 3.10.0, 13.12.2026
 - Filets mignons de porc aux pruneaux de Sylvie, with the Mode expert.
 

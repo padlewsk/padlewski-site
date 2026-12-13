@@ -106,7 +106,7 @@
     <span>Pour</span>
     <span class="stepper">
       <button type="button" id="minus" aria-label="Moins de personnes">−</button>
-      <input id="servings" type="number" inputmode="numeric" min="1" max="40" step="1" value="4" aria-label="Nombre de personnes">
+      <input id="servings" type="number" inputmode="numeric" min="1" max="40" step="1" value="6" aria-label="Nombre de personnes">
       <button type="button" id="plus" aria-label="Plus de personnes">+</button>
     </span>
     <span id="people">personnes</span>
@@ -118,22 +118,22 @@
     <colgroup><col style="width:22%"><col style="width:14%"><col style="width:14%"><col style="width:20%"><col style="width:20%"><col style="width:10%"></colgroup>
     <tr><td><div class="ing"><span class="q" data-base="2" data-unit="" data-step="1"></span><span data-one="filet mignon de porc" data-many="filets mignons de porc">filets mignons de porc</span></div></td><td></td><td class="op">faire revenir dans la cocotte, puis les sortir</td><td></td><td class="op" rowspan="8">remettre les filets mignons dans la cocotte et couvrir de cidre&nbsp;; faire bouillir 1&nbsp;min, puis baisser le feu et laisser mijoter au moins 1&nbsp;h, jusqu’à ce que le porc soit bien tendre</td><td class="op" rowspan="9">servir avec du riz</td></tr>
     <tr><td><div class="ing"><span class="q"></span><span>huile</span></div></td><td></td><td rowspan="8"></td><td class="op" rowspan="6">mettre un peu d’huile dans la cocotte, ajouter les échalotes, le clou de girofle, les pruneaux, la cannelle et les pommes&nbsp;; faire revenir le tout pour que cela prenne une belle couleur</td></tr>
-    <tr><td><div class="ing"><span class="q" data-base="8" data-unit="" data-step="1"></span><span data-one="échalote" data-many="échalotes">échalotes</span></div></td><td class="op">éplucher, laisser entières</td></tr>
+    <tr><td><div class="ing"><span class="q" data-base="5" data-unit="" data-step="1"></span><span data-one="échalote" data-many="échalotes">échalotes</span></div></td><td class="op">éplucher, laisser entières</td></tr>
     <tr><td><div class="ing"><span class="q" data-base="1" data-unit="" data-step="1"></span><span data-one="clou de girofle" data-many="clous de girofle">clous de girofle</span></div></td><td></td></tr>
-    <tr><td><div class="ing"><span class="q" data-base="12" data-unit="" data-step="1"></span><span data-one="pruneau" data-many="pruneaux">pruneaux</span></div></td><td></td></tr>
+    <tr><td><div class="ing"><span class="q" data-base="8" data-unit="" data-step="1"></span><span data-one="pruneau" data-many="pruneaux">pruneaux</span></div></td><td></td></tr>
     <tr><td><div class="ing"><span class="q"></span><span>un peu de cannelle</span></div></td><td></td></tr>
     <tr><td><div class="ing"><span class="q" data-base="2" data-unit="" data-step="1"></span><span data-one="pomme" data-many="pommes">pommes</span></div></td><td class="op">couper en quartiers</td></tr>
     <tr><td><div class="ing"><span class="q"></span><span>cidre brut</span></div></td><td></td><td rowspan="2"></td></tr>
-    <tr><td><div class="ing"><span class="q"></span><span>riz</span></div></td><td></td><td class="op">faire cuire</td></tr>
+    <tr><td><div class="ing"><span class="q" data-base="2" data-unit="verre" data-step="0.5" data-units="verres"></span><span>de riz</span></div></td><td></td><td class="op">faire cuire</td></tr>
   </table>
   </div></div>
 
   <div class="footer">
-    La recette de Sylvie. Ses quantités&nbsp;: 1 ou 2 filets mignons, 1 clou de girofle et 2 pommes&nbsp;; celles d’échalotes et de pruneaux sont des estimations, comme le nombre de personnes (4). Le cidre doit couvrir la viande.
+    La recette de Sylvie. Ses quantités, pour 5 à 6 personnes (ici 6)&nbsp;: 1 ou 2 filets mignons (ici 2), 5 échalotes, 1 clou de girofle, 8 pruneaux, 2 pommes et 2 verres de riz. Le cidre doit couvrir la viande.
   </div>
 <script>
 (function () {
-  var BASE = 4, MIN = 1, MAX = 40;
+  var BASE = 6, MIN = 1, MAX = 40;
   var FRACTIONS = { 0.25: "¼", 0.5: "½", 0.75: "¾" };
   var input = document.getElementById("servings");
   var minus = document.getElementById("minus");
