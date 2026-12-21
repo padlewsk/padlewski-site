@@ -5,6 +5,9 @@ recipe; PATCH: fixes and small edits (wording, quantities, a quote). The version
 (`VERSION`), shown at the bottom of every page, and names the offline cache, so bumping it also makes
 every visitor fetch the new files.
 
+## 3.10.3, 21.12.2026
+- Every page asks search engines not to list it (<meta name="robots" content="noindex, nofollow">); links still work for anyone.
+
 ## 3.10.2, 13.12.2026
 - Filets mignons de porc aux pruneaux: sel et poivre, and Sylvie's tip for a thicker sauce in a "Conseil de la cheffe" card.
 

@@ -1,6 +1,8 @@
 # padlewski-site
 Padlewski Family Website
 
+The site is kept out of search engines: every page has `<meta name="robots" content="noindex, nofollow">` in its `<head>` (anyone with a link can still open it). Give a new page the same line; `build-recipes.py add` and `build-langs.sh` carry it over on their own.
+
 The CV PDFs are generated from the pages by `build-pdfs.sh`. Edit the page, not the PDF, then run `./build-pdfs.sh <page>` (e.g. `./build-pdfs.sh yasmine`) and commit the rebuilt PDFs together with the page.
 
 ## Recipes (`manger/`)

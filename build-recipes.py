@@ -35,7 +35,7 @@ BLOCKS = {"filters": ("<!-- filters:start %s -->" % GENERATED, "<!-- filters:end
           "recipes": ("<!-- recipes:start %s -->" % GENERATED, "<!-- recipes:end -->")}
 # The home page's sections, in the order of a meal: (value of recipe:course, section title).
 COURSES = [("Entrée", "Entrées"), ("Plat", "Plats"), ("Dessert", "Desserts")]
-TAG_LINE = re.compile(r'^\s*<(meta name="recipe:[a-z]+"[^>]*|link rel="(?:stylesheet|icon)" [^>]*href="\.\./(?:style\.css|favicon\.svg)"[^>]*|script src="\.\./recipe\.js"[^>]*></script)>\s*\n', re.M)
+TAG_LINE = re.compile(r'^\s*<(meta name="(?:recipe:[a-z]+|robots)"[^>]*|link rel="(?:stylesheet|icon)" [^>]*href="\.\./(?:style\.css|favicon\.svg)"[^>]*|script src="\.\./recipe\.js"[^>]*></script)>\s*\n', re.M)
 
 
 def slugify(text):
@@ -71,6 +71,7 @@ def add(args):
         sys.exit(f"{course}: the type must be one of {', '.join(c for c, _ in COURSES)}")
     sources = [s.strip() for arg in args.sources for s in arg.split(",") if s.strip()]
     tags = (
+        '<meta name="robots" content="noindex, nofollow">\n'
         f'<meta name="recipe:course" content="{html.escape(course)}">\n'
         f'<meta name="recipe:cuisine" content="{html.escape(args.cuisine.strip())}">\n'
         f'<meta name="recipe:source" content="{html.escape(", ".join(sources))}">\n'
