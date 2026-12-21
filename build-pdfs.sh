@@ -23,7 +23,8 @@ render() {
     echo "$2"
 }
 
-[ $# -gt 0 ] || set -- mathieu stephan yasmine
+# yasmine is left out while her page is under construction (her full page is yasmine/index_TEMP.html).
+[ $# -gt 0 ] || set -- mathieu stephan
 
 for page in "$@"; do
     case $page in
