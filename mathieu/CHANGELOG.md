@@ -6,7 +6,7 @@ it is not printed, so the CV PDF does not show it. Earlier versions were numbere
 git history.
 
 ## 2.6.1, 31.12.2026
-- Phys. Rev. Applied 26, 064089 (synthetic acoustic matter) published; CV PDF regenerated.
+- Phys. Rev. Applied 26, 064089 (synthetic acoustic matter) published, now listed first (newest first); CV PDF regenerated.
 
 ## 2.6.0, 10.12.2026
 - Academic lineage, at the end of the page, collapsed at first.
