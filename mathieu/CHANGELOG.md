@@ -5,6 +5,9 @@ PATCH: content updates and fixes. The version is written at the bottom of `index
 it is not printed, so the CV PDF does not show it. Earlier versions were numbered afterwards, from the
 git history.
 
+## 2.6.1, 31.12.2026
+- Phys. Rev. Applied 26, 064089 (synthetic acoustic matter) published; CV PDF regenerated.
+
 ## 2.6.0, 10.12.2026
 - Academic lineage, at the end of the page, collapsed at first.
 
